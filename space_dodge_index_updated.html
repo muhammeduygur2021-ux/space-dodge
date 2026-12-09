@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6412d8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Space Dodge">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Space Dodge</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#6412d8;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{min-height:100svh;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 50% 42%,#9227ff 0%,#7118e5 48%,#4d0bb5 100%)}
+header{flex:0 0 auto;text-align:center;padding:5px 0 2px}h1{margin:0;font-size:clamp(17px,4vw,24px);letter-spacing:3px;font-weight:800}.sub{margin:3px 0 0;color:#e0caff;font-size:10px;letter-spacing:2px}
+#console{position:relative;flex:1 1 auto;min-height:0;width:100%;border:9px solid #170b25;border-radius:28px;background:#05070c;overflow:hidden;box-shadow:0 8px 0 rgba(28,0,63,.28),inset 0 0 0 2px rgba(255,255,255,.08)}
+#game{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}#game canvas{max-width:100%!important;max-height:100%!important;object-fit:contain}
+.hint{flex:0 0 auto;text-align:center;color:#eadcff;font-size:11px;padding:0 4px}footer{flex:0 0 auto;text-align:center;color:#d4b9ff;font-size:10px;padding-bottom:2px}
+/* Updated controller finish: rounded purple action buttons and compact system buttons. */
+#space-dodge-a,#space-dodge-b{border-radius:50%!important;background:linear-gradient(145deg,#a34dff,#5720c9)!important;border:2px solid rgba(235,220,255,.9)!important;color:#fff!important;box-shadow:0 5px 0 #321078,0 8px 18px rgba(0,0,0,.35)!important;font-weight:800!important}
+#space-dodge-select,#space-dodge-start{border-radius:999px!important;background:linear-gradient(145deg,#263b62,#111c35)!important;border:1px solid #91a9dc!important;color:#edf4ff!important;box-shadow:0 3px 0 #080e1c!important;letter-spacing:1px!important}
+#space-dodge-dpad{filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
+@media(orientation:portrait){body{gap:7px}#console,#game{min-height:0}}
+@media(orientation:landscape){body{padding:max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:0}header,.hint,footer{display:none}#console{width:100%;height:100%;border-radius:24px;border-width:8px}#game{width:100%;height:100%}}
+</style>
+</head>
+<body>
+<header><h1>SPACE DODGE</h1><p class="sub">YOUR GAME • YOUR ADVENTURE</p></header>
+<main id="console" aria-label="Space Dodge game screen and controller"><div id="game"></div></main>
+<div class="hint">Rotate your iPhone to switch between portrait and landscape controls.</div><footer>SPACE DODGE</footer>
+<script>
+window.EJS_player="#game";window.EJS_core="gb";window.EJS_gameUrl="spacedodge5.gb";window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_gameName="Space Dodge";window.EJS_color="#05070c";window.EJS_controlScheme="gb";
+const portrait=window.matchMedia("(orientation: portrait)").matches;
+window.EJS_VirtualGamepadSettings=[
+{type:"dpad",id:"space-dodge-dpad",location:"left",left:"7%",top:portrait?72:30,joystickInput:false,inputValues:[4,5,6,7]},
+{type:"button",text:"B",id:"space-dodge-b",location:"right",left:12,top:portrait?68:58,bold:true,fontSize:23,input_value:0},
+{type:"button",text:"A",id:"space-dodge-a",location:"right",left:86,top:portrait?43:34,bold:true,fontSize:23,input_value:8},
+{type:"button",text:"SELECT",id:"space-dodge-select",location:"left",left:18,top:91,fontSize:12,block:true,input_value:2},
+{type:"button",text:"START",id:"space-dodge-start",location:"right",left:18,top:91,fontSize:12,block:true,input_value:3}
+];
+function refreshGameLayout(){const p=window.matchMedia("(orientation: portrait)").matches;const s=window.EJS_VirtualGamepadSettings;if(s&&s.length){s[0].top=p?72:30;s[1].top=p?68:58;s[2].top=p?43:34;s[3].top=91;s[4].top=91;}window.dispatchEvent(new Event("resize"));}
+window.addEventListener("orientationchange",()=>setTimeout(refreshGameLayout,250));window.addEventListener("resize",refreshGameLayout);
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+</script>
+<script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body></html>
